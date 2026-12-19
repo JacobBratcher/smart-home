@@ -5,7 +5,7 @@ I built and maintain my smart home using [Home Assistant](https://www.home-assis
 | | |
 |---|---|
 | **Automations** | About 140 |
-| **Entities** | About 1,090 |
+| **Entities** | 1,100+ |
 | **Rooms and areas** | 16 |
 | **Connected through** | Matter, Z-Wave, MQTT, ESPHome, Bluetooth LE and cloud APIs |
 
