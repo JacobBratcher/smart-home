@@ -1,6 +1,6 @@
 # Smart Home
 
-I built and maintain my smart home using [Home Assistant](https://www.home-assistant.io/), and it runs on my home server. It handles our lights, climate, TVs, music and 3D printer, and I use it to keep an eye on the server too.
+I built and maintain my smart home using [Home Assistant](https://www.home-assistant.io/), and it runs on my home server. It handles our lights, climate, TVs, music, 3D printer and my truck, and I use it to keep an eye on the server too.
 
 | | |
 |---|---|
@@ -44,6 +44,16 @@ Each tile shows the temperature or how many lights are on, and tapping it opens 
 </p>
 
 One of our rooms runs warmer than the rest of the floor. I set up an automation that compares the two temperatures and runs just the fan to even them out. If a sensor drops out, it doesn't do anything until the reading is back. I also keep a 24-hour history of temperature and humidity for each area.
+
+## Truck
+
+<img src="images/truck.png" width="340" alt="F-150 dashboard with fuel, oil life and buttons for start, doors, honk and sync">
+
+I connected my F-150 through FordPass, so I can start it, lock or unlock it and honk the horn from the same dashboard. It also shows things like fuel, oil life and tire pressure, and it locks itself if I forget.
+
+Commands to the truck can be slow, and one of them took 35 seconds to come back. The dashboard would lose its connection while waiting and say a remote start had failed when it had actually worked. I moved the commands into the background, so the button responds right away and shows it's working until the truck confirms.
+
+I also set up the updates so they don't drain the truck's battery. Most of them use the last status Ford has saved, and it only wakes the truck a few times a day when the battery is strong enough.
 
 ## 3D printer
 
