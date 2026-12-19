@@ -1,58 +1,54 @@
-# Smart Home Showcase
+# Smart Home
 
-A high-level look at the smart home I designed, built and maintain with [Home Assistant](https://www.home-assistant.io/), hosted on my own home server.
-
-This is a write-up, not a config dump. Addresses, credentials, device identifiers and security details are left out on purpose.
+I built and maintain my smart home using [Home Assistant](https://www.home-assistant.io/), and it runs on my home server. It handles our lights, climate, TVs, music and 3D printer, and I use it to keep an eye on the server too.
 
 | | |
 |---|---|
 | **Automations** | About 140 |
-| **Entities** | Over 1,100 |
+| **Entities** | About 1,090 |
 | **Rooms and areas** | 16 |
 | **Connected through** | Matter, Z-Wave, MQTT, ESPHome, Bluetooth LE and cloud APIs |
 
-## A dashboard that follows you
+## Room controls that follow me
 
-<img src="images/active-room.png" width="420" alt="Active Room panel showing the office and its TV remote">
+<img src="images/active-room.png" width="420" alt="Active Room panel with the office TV remote">
 
-**Problem:** most smart home apps make you dig through menus to find the room you're already standing in.
+I have small Bluetooth sensors around the house that work out which room my phone is in. The dashboard then shows the lights, TV remote and music for that room, so I don't have to go looking for them.
 
-**What I built:** small Bluetooth sensors around the house estimate which room a phone is in, and the dashboard brings up that room's lights, TV remote and music.
+Getting it to be reliable took the most work. At first the detected room was changing thousands of times over a few days. I went through the history and found two causes: some sensors were scanning in the wrong mode, and one phone was transmitting too weakly. After I fixed those, I also added:
 
-**The hard part was reliability.** Early on, the detected room changed thousands of times over a few days. I used the recorded history to trace it to two separate causes: sensors scanning in the wrong mode, and a phone transmitting too weakly. After fixing both, I added:
+- a fallback that keeps the last known room when the signal drops for a short time
+- a prompt that sometimes asks if it has the right room, so I have real answers to tune it with
+- a nightly job that makes small calibration changes and undoes any that make it worse
 
-- a fallback that holds the last known room through short signal drops
-- occasional "is this the right room?" prompts, which collect real answers to tune against
-- a nightly job that makes small calibration changes and undoes any that make things worse
+## Rooms
 
-## Every room at a glance
+<img src="images/rooms.png" width="420" alt="First floor rooms with temperatures and lights">
 
-<img src="images/rooms.png" width="420" alt="Grid of rooms with temperature and number of lights on">
+Each tile shows the temperature or how many lights are on, and tapping it opens the controls for that room. I made separate layouts for our phones and the wall tablet, and kept the same look on both so it's easy to use.
 
-Each tile shows live status and opens that room's controls. I built the dashboards around one shared visual style, with separate layouts for phones and a wall-mounted tablet.
-
-## Climate that cooperates
+## Climate
 
 <img src="images/climate.png" width="420" alt="Thermostat controls with temperature and humidity">
 
-One room ran warmer than the rest of its floor. Rather than fight the thermostat's schedule, an automation compares the two temperatures and runs only the fan to even them out. If a sensor drops out, it does nothing instead of acting on bad data.
+One of our rooms runs warmer than the rest of the floor. I set up an automation that compares the two temperatures and runs just the fan to even them out. If a sensor drops out, it doesn't do anything until the reading is back.
 
-## 3D printer monitoring
+## 3D printer
 
 <img src="images/printer.png" width="420" alt="3D printer status card">
 
-Print progress, temperatures and loaded filament, in the same place as everything else.
+I can check print progress, temperatures and which filament is loaded from the same dashboard.
 
-## Keeping it all running
+## Server monitoring
 
-<img src="images/server-health.png" width="420" alt="Server CPU, memory and disk usage with a 24-hour chart">
+<img src="images/server-health.png" width="420" alt="Server CPU, memory and disk usage over 24 hours">
 
-The home server runs virtual machines and containers for Home Assistant and my other projects. Its health feeds back into the dashboard, and I get an alert when a device really is offline.
+My home server runs virtual machines and containers for Home Assistant and my other projects. The dashboard shows how it's doing, and I get an alert when a device goes offline.
 
-My first version of that alert was about 97% false alarms, because some devices look offline when they're only idle. I measured which ones caused the noise and rewrote the rules around them.
+The first version of that alert was wrong about 97% of the time, because some devices look offline when they're just idle. I measured which devices were causing it and rewrote the rules around them.
 
-## What I took from it
+## What I learned
 
-- **Measure before tuning.** A snapshot looked fine; several days of history showed the real problem.
-- **Plan for missing data.** Sensors drop out, so every automation needs a safe default.
-- **Write it down.** I keep private documentation covering how each part works and why it's built that way.
+- Looking at a few days of history tells me a lot more than checking something once.
+- Sensors drop out, so every automation needs to know what to do when there's no reading.
+- Documenting how each part works makes it much easier to go back and improve it later.
