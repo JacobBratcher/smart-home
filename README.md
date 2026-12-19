@@ -21,21 +21,36 @@ Getting it to be reliable took the most work. At first the detected room was cha
 - a prompt that sometimes asks if it has the right room, so I have real answers to tune it with
 - a nightly job that makes small calibration changes and undoes any that make it worse
 
+## Lights and scenes
+
+<img src="images/lights-scenes.png" width="420" alt="Office lights with brightness sliders and scene buttons">
+
+Each room has its own light controls, and the office has scenes I can switch between for things like gaming, movies or Christmas.
+
 ## Rooms
 
-<img src="images/rooms.png" width="420" alt="First floor rooms with temperatures and lights">
+<p>
+  <img src="images/rooms.png" width="48%" alt="First floor rooms with temperatures and lights">
+  <img src="images/rooms-upstairs.png" width="48%" alt="Second floor rooms with temperatures and lights">
+</p>
 
 Each tile shows the temperature or how many lights are on, and tapping it opens the controls for that room. I made separate layouts for our phones and the wall tablet, and kept the same look on both so it's easy to use.
 
 ## Climate
 
-<img src="images/climate.png" width="420" alt="Thermostat controls with temperature and humidity">
+<p>
+  <img src="images/climate.png" width="60%" alt="Thermostat controls with temperature and humidity">
+  <img src="images/climate-history.png" width="34.5%" alt="Temperature and humidity by room over 24 hours">
+</p>
 
-One of our rooms runs warmer than the rest of the floor. I set up an automation that compares the two temperatures and runs just the fan to even them out. If a sensor drops out, it doesn't do anything until the reading is back.
+One of our rooms runs warmer than the rest of the floor. I set up an automation that compares the two temperatures and runs just the fan to even them out. If a sensor drops out, it doesn't do anything until the reading is back. I also keep a 24-hour history of temperature and humidity for each area.
 
 ## 3D printer
 
-<img src="images/printer.png" width="420" alt="3D printer status card">
+<p>
+  <img src="images/printer.png" width="48%" alt="3D printer status card">
+  <img src="images/filament.png" width="48%" alt="Filament loaded in the printer with temperature and humidity">
+</p>
 
 I can check print progress, temperatures and which filament is loaded from the same dashboard.
 
